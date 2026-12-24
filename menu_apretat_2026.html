@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú de l'Apretat 2026</title>
+    <style>
+        /* Variables de disseny: paleta càlida, festiva i minimalista */
+        :root {
+            --bg-cream: #FAF8F5;
+            --card-surface: #FFFFFF;
+            --accent-burgundy: #6B1D2A;
+            --accent-gold: #C5A059;
+            --text-main: #2C2426;
+            --text-muted: #66585B;
+            --font-serif: "Cormorant Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Reset bàsic */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 1.25rem 1rem 2.5rem;
+            /* Textura subtil de paper amb degradat radial */
+            background-image: radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Targeta principal del menú */
+        .menu-card {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-surface);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 6px;
+            padding: 0.5rem;
+            box-shadow:
+                0 12px 32px rgba(44, 36, 38, 0.06),
+                0 2px 6px rgba(44, 36, 38, 0.03);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: cardReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Doble marc interior daurat estil carta impresa */
+        .menu-inner {
+            border: 1px solid rgba(197, 160, 89, 0.65);
+            border-radius: 4px;
+            padding: 2.5rem 1.5rem 2.25rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Detalls ornamentals a les cantonades */
+        .corner {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--accent-gold);
+            border-style: solid;
+            opacity: 0.75;
+        }
+        .corner-tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+        .corner-tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+        .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+        .corner-br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+
+        /* Capçalera */
+        .menu-header {
+            margin-bottom: 2rem;
+        }
+
+        .ornament-top {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 0.85rem;
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .menu-eyebrow {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .menu-title {
+            font-size: clamp(2rem, 8vw, 2.55rem);
+            font-weight: 400;
+            color: var(--accent-burgundy);
+            line-height: 1.15;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-subtitle {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        /* Separador horitzontal amb estrella central */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 1.75rem auto;
+            width: 72%;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0.75;
+        }
+
+        .divider-icon {
+            width: 10px;
+            height: 10px;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* Seccions del menú */
+        .menu-section {
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: sectionFadeIn 0.7s ease-out forwards;
+        }
+
+        .menu-section:nth-of-type(1) { animation-delay: 0.2s; }
+        .menu-section:nth-of-type(2) { animation-delay: 0.35s; }
+        .menu-section:nth-of-type(3) { animation-delay: 0.5s; }
+        .menu-section:nth-of-type(4) { animation-delay: 0.65s; }
+
+        .section-title {
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--accent-burgundy);
+            margin-bottom: 1.15rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.35rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 20%;
+            right: 20%;
+            bottom: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            opacity: 0.8;
+        }
+
+        /* Llista de plats i begudes */
+        .menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .menu-list.compact {
+            gap: 0.55rem;
+        }
+
+        .item-name {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-main);
+            letter-spacing: 0.015em;
+            line-height: 1.3;
+        }
+
+        .item-desc {
+            font-size: 0.98rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+            line-height: 1.4;
+            padding: 0 0.5rem;
+        }
+
+        .item-highlight {
+            color: var(--accent-burgundy);
+            font-style: italic;
+            font-size: 1rem;
+            margin-top: 0.15rem;
+        }
+
+        /* Peu de pàgina */
+        .menu-footer {
+            margin-top: 2.25rem;
+            padding-top: 0.5rem;
+            opacity: 0;
+            animation: sectionFadeIn 0.8s ease-out 0.8s forwards;
+        }
+
+        .sprig-icon {
+            width: 48px;
+            height: 20px;
+            color: var(--accent-gold);
+            margin: 0 auto 0.65rem;
+            display: block;
+            opacity: 0.85;
+        }
+
+        .footer-greeting {
+            font-size: 1.18rem;
+            font-style: italic;
+            color: var(--accent-burgundy);
+            letter-spacing: 0.03em;
+        }
+
+        .footer-year {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.45rem;
+            opacity: 0.8;
+        }
+
+        /* Animacions subtils */
+        @keyframes cardReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes sectionFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ajustos per a pantalles més amples (tauletes o escriptori) */
+        @media (min-width: 600px) {
+            body {
+                padding: 2.5rem 1.5rem;
+            }
+            .menu-inner {
+                padding: 3.25rem 2.5rem 2.75rem;
+            }
+        }
+
+        /* Estils per si es vol imprimir la carta */
+        @media print {
+            body {
+                background: #FFFFFF;
+                padding: 0;
+            }
+            .menu-card {
+                box-shadow: none;
+                max-width: 100%;
+                opacity: 1;
+                transform: none;
+            }
+            .menu-section, .menu-footer {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="menu-card" aria-label="Carta del Menú de l'Apretat 2026">
+        <div class="menu-inner">
+            <!-- Cantonades ornamentals -->
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+
+            <!-- Capçalera -->
+            <header class="menu-header">
+                <!-- Estrella minimalista SVG -->
+                <svg class="ornament-top" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 2L22.6 17.4L38 20L22.6 22.6L20 38L17.4 22.6L2 20L17.4 17.4L20 2Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.12"/>
+                    <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+                </svg>
+
+                <p class="menu-eyebrow">Sopar de Nadal</p>
+                <h1 class="menu-title">Menú de l'Apretat</h1>
+                <p class="menu-subtitle">Nadal 2026</p>
+            </header>
+
+            <div class="divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg class="divider-icon" viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z"/>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+
+            <!-- Secció 1: Pica-pica -->
+            <section class="menu-section" aria-labelledby="sec-entrants">
+                <h2 class="section-title" id="sec-entrants">Entrants / Pica-pica</h2>
+                <ul class="menu-list">
+                    <li>
+                        <div class="item-name">Alvocat farcit</div>
+                        <p class="item-desc">Meitat d'alvocat cremós al punt exacte de maduració, farcit d'una delicada emulsió de tonyina i maionesa suau, coronat amb ou dur ratllat i un subtil toc cítric de llimona fresca que equilibra el conjunt.</p>
+                    </li>
+                    <li>
+                        <div class="item-name">Xampinyons farcits</div>
+                        <p class="item-desc">Barrets de xampinyó tendres i rostits al forn, omplerts amb una mousse sedosa de formatge crema i daus fins de pernil dolç, fondents i equilibrats en cada mossegada.</p>
+                    </li>
+                    <li>
+                        <div class="item-name">Vol-au-vent</div>
+                        <p class="item-desc">Base cruixent de pasta de full lleugera i airejada, coronada amb gules saltades i un ou de guatlla de rovell cremós, un contrast de textures càlides i delicades.</p>
+                    </li>
+                    <li>
+                        <div class="item-name">Culleretes de foie comestibles</div>
+                        <p class="item-desc">Base cruixent en forma de cullereta amb un cremós lingot de foie gras d'ànec, pensada per fondre's lentament al paladar en una sola mossegada.</p>
+                    </li>
+                    <li>
+                        <div class="item-name">Canapè de pastís de tonyina</div>
+                        <p class="item-desc">Porció delicada de pastís fred de tonyina de textura suau i esponjosa sobre una base fina, una reinterpretació clàssica i elegant de l'aperitiu tradicional.</p>
+                    </li>
+                    <li>
+                        <div class="item-name">Pasta de full amb pesto</div>
+                        <p class="item-desc">Làmines daurades i cruixents de pasta de full enfornada al punt, banyades amb un pesto aromàtic d'alfàbrega fresca, pinyons torrats i formatge curat, d'aroma intensa i final fresc.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <div class="divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg class="divider-icon" viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z"/>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+
+            <!-- Secció 2: Begudes -->
+            <section class="menu-section" aria-labelledby="sec-begudes">
+                <h2 class="section-title" id="sec-begudes">Begudes</h2>
+                <ul class="menu-list">
+                    <li>
+                        <div class="item-name">Vi rosat</div>
+                        <p class="item-desc">Selecció fresca, aromàtica i lleugera, servida a la temperatura òptima per maridar amb la suavitat i el contrast dels entrants.</p>
+                    </li>
+                    <li>
+                        <div class="item-name">Aigua</div>
+                        <p class="item-desc">Aigua mineral natural servida freda.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <div class="divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg class="divider-icon" viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z"/>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+
+            <!-- Secció 3: Postres -->
+            <section class="menu-section" aria-labelledby="sec-postres">
+                <h2 class="section-title" id="sec-postres">Postres</h2>
+                <ul class="menu-list">
+                    <li>
+                        <div class="item-name">Dolços de Nadal</div>
+                        <p class="item-desc">Assortiment tradicional selecte de torrons, neules i petites llepolies festives per posar el punt dolç a la vetllada.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <div class="divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg class="divider-icon" viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z"/>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+
+            <!-- Secció 4: Brindis -->
+            <section class="menu-section" aria-labelledby="sec-brindis">
+                <h2 class="section-title" id="sec-brindis">Brindis</h2>
+                <ul class="menu-list">
+                    <li>
+                        <div class="item-name">Copa de cava</div>
+                        <p class="item-highlight">Heredad Codorniu</p>
+                        <p class="item-desc">Bombolla fina, persistent i elegant amb notes fresques i torrades, servida ben freda per culminar el brindis de la celebració.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Peu de pàgina -->
+            <footer class="menu-footer">
+                <!-- Branca botànica minimalista SVG -->
+                <svg class="sprig-icon" viewBox="0 0 60 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M6 11C18 11 42 11 54 11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M20 11C17 6 14 5 11 5C11 8 14 11 20 11Z" stroke="currentColor" stroke-width="0.9" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M20 11C17 16 14 17 11 17C11 14 14 11 20 11Z" stroke="currentColor" stroke-width="0.9" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M40 11C43 6 46 5 49 5C49 8 46 11 40 11Z" stroke="currentColor" stroke-width="0.9" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M40 11C43 16 46 17 49 17C49 14 46 11 40 11Z" stroke="currentColor" stroke-width="0.9" fill="currentColor" fill-opacity="0.15"/>
+                    <circle cx="30" cy="11" r="2.2" fill="currentColor"/>
+                </svg>
+                <p class="footer-greeting">Bon profit i bones festes!</p>
+                <p class="footer-year">24 de desembre · 2026</p>
+            </footer>
+        </div>
+    </main>
+
+</body>
+</html>

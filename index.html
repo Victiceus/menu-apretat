@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menús de Nadal 2026</title>
+    <style>
+        :root {
+            --bg-ivory: #FAF8F3;
+            --card-surface: #FFFFFF;
+            --accent-gold: #B89652;
+            --accent-gold-soft: rgba(184, 150, 82, 0.14);
+            --text-charcoal: #22201E;
+            --text-muted: #5F5850;
+            --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-ivory);
+            color: var(--text-charcoal);
+            font-family: var(--font-serif);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 1rem;
+            background-image: radial-gradient(rgba(184, 150, 82, 0.08) 1px, transparent 0);
+            background-size: 24px 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .menu-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--card-surface);
+            border: 1px solid rgba(184, 150, 82, 0.42);
+            border-radius: 6px;
+            padding: 0.5rem;
+            box-shadow:
+                0 14px 36px rgba(34, 32, 30, 0.06),
+                0 2px 6px rgba(34, 32, 30, 0.03);
+            opacity: 0;
+            transform: translateY(12px);
+            animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .menu-inner {
+            border: 1px solid rgba(184, 150, 82, 0.6);
+            border-radius: 4px;
+            padding: 1.85rem 1.4rem 2.2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .corner {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: var(--accent-gold);
+            border-style: solid;
+            opacity: 0.72;
+            pointer-events: none;
+        }
+        .corner-tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+        .corner-tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+        .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+        .corner-br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+
+        /* Selector d'idiomes */
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            margin-bottom: 1.6rem;
+            padding: 0.22rem;
+            border: 1px solid rgba(184, 150, 82, 0.35);
+            border-radius: 999px;
+            background-color: var(--bg-ivory);
+        }
+
+        .lang-btn {
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            border-radius: 999px;
+            padding: 0.36rem 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.22s ease, color 0.22s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .lang-btn.active {
+            background-color: var(--text-charcoal);
+            color: var(--bg-ivory);
+        }
+
+        .lang-sep {
+            width: 1px;
+            height: 10px;
+            background-color: rgba(184, 150, 82, 0.45);
+        }
+
+        .ornament-top {
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 0.75rem;
+            color: var(--accent-gold);
+            display: block;
+        }
+
+        .page-title {
+            font-size: clamp(1.7rem, 7vw, 2.15rem);
+            font-weight: 400;
+            color: var(--text-charcoal);
+            line-height: 1.18;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.35rem;
+        }
+
+        .page-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--accent-gold);
+            margin-bottom: 1.6rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 auto 1.6rem;
+            width: 68%;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0.75;
+        }
+
+        .divider-icon {
+            width: 8px;
+            height: 8px;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* Llista de botons/enllaços cap als menús */
+        .menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+        }
+
+        .menu-link {
+            display: block;
+            text-decoration: none;
+            background-color: var(--bg-ivory);
+            border: 1px solid rgba(184, 150, 82, 0.48);
+            border-radius: 5px;
+            padding: 1.1rem 1rem;
+            color: var(--text-charcoal);
+            transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .menu-link:hover,
+        .menu-link:focus-visible {
+            background-color: var(--accent-gold-soft);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .menu-link:active {
+            transform: translateY(0);
+        }
+
+        .link-title {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.015em;
+            line-height: 1.25;
+        }
+
+        .link-meta {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        .footer-note {
+            margin-top: 1.9rem;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        .translatable {
+            transition: opacity 0.2s ease;
+        }
+        .translatable.switching {
+            opacity: 0;
+        }
+
+        @keyframes cardReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="menu-card" aria-label="Menús de Nadal 2026">
+        <div class="menu-inner">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+
+            <!-- Selector d'idiomes -->
+            <nav class="lang-switcher" aria-label="Language switcher">
+                <button type="button" class="lang-btn active" data-lang="ca" aria-pressed="true">CA</button>
+                <span class="lang-sep" aria-hidden="true"></span>
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+                <span class="lang-sep" aria-hidden="true"></span>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </nav>
+
+            <header class="translatable">
+                <svg class="ornament-top" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 2L22.6 17.4L38 20L22.6 22.6L20 38L17.4 22.6L2 20L17.4 17.4L20 2Z" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity="0.1"/>
+                    <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                </svg>
+                <h1 class="page-title" id="ui-title">Menús de Nadal</h1>
+                <p class="page-subtitle" id="ui-subtitle">Tria el menú · 2026</p>
+            </header>
+
+            <div class="divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg class="divider-icon" viewBox="0 0 12 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 0L7.5 4.5L12 6L7.5 7.5L6 12L4.5 7.5L0 6L4.5 4.5L6 0Z"/>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+
+            <nav class="menu-links translatable" aria-label="Selecció de menús">
+                <a class="menu-link" href="apretat.html">
+                    <span class="link-title" id="link-apretat-title">Menú de l'Apretat</span>
+                    <span class="link-meta" id="link-apretat-meta">Pica-pica i brindis</span>
+                </a>
+                <a class="menu-link" href="sant-esteve.html">
+                    <span class="link-title" id="link-se-title">Menú de Sant Esteve</span>
+                    <span class="link-meta" id="link-se-meta">26 de desembre · Canelons i bacallà</span>
+                </a>
+            </nav>
+
+            <p class="footer-note translatable" id="ui-footer">Bones festes</p>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const CONTENT = {
+                ca: {
+                    pageTitle: "Menús de Nadal 2026",
+                    title: "Menús de Nadal",
+                    subtitle: "Tria el menú · 2026",
+                    apretatTitle: "Menú de l'Apretat",
+                    apretatMeta: "Pica-pica i brindis",
+                    seTitle: "Menú de Sant Esteve",
+                    seMeta: "26 de desembre · Canelons i bacallà",
+                    footer: "Bones festes"
+                },
+                es: {
+                    pageTitle: "Menús de Navidad 2026",
+                    title: "Menús de Navidad",
+                    subtitle: "Elige el menú · 2026",
+                    apretatTitle: "Menú del Apretat",
+                    apretatMeta: "Entrantes y brindis",
+                    seTitle: "Menú de Sant Esteve",
+                    seMeta: "26 de diciembre · Canelones y bacalao",
+                    footer: "Felices fiestas"
+                },
+                en: {
+                    pageTitle: "Christmas Menus 2026",
+                    title: "Christmas Menus",
+                    subtitle: "Select a menu · 2026",
+                    apretatTitle: "L'Apretat Tasting Menu",
+                    apretatMeta: "Starters & toast",
+                    seTitle: "Sant Esteve Menu",
+                    seMeta: "December 26 · Cannelloni & cod",
+                    footer: "Season's Greetings"
+                }
+            };
+
+            function applyLanguage(lang, animate) {
+                const data = CONTENT[lang] || CONTENT.ca;
+                const blocks = document.querySelectorAll('.translatable');
+
+                const update = function () {
+                    document.documentElement.lang = lang;
+                    document.title = data.pageTitle;
+                    document.getElementById('ui-title').textContent = data.title;
+                    document.getElementById('ui-subtitle').textContent = data.subtitle;
+                    document.getElementById('link-apretat-title').textContent = data.apretatTitle;
+                    document.getElementById('link-apretat-meta').textContent = data.apretatMeta;
+                    document.getElementById('link-se-title').textContent = data.seTitle;
+                    document.getElementById('link-se-meta').textContent = data.seMeta;
+                    document.getElementById('ui-footer').textContent = data.footer;
+                };
+
+                document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                    const isActive = btn.getAttribute('data-lang') === lang;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+
+                if (animate) {
+                    blocks.forEach(function (el) { el.classList.add('switching'); });
+                    window.setTimeout(function () {
+                        update();
+                        blocks.forEach(function (el) { el.classList.remove('switching'); });
+                    }, 160);
+                } else {
+                    update();
+                }
+            }
+
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const selected = btn.getAttribute('data-lang');
+                    if (selected && selected !== document.documentElement.lang) {
+                        applyLanguage(selected, true);
+                    }
+                });
+            });
+
+            applyLanguage('ca', false);
+        })();
+    </script>
+</body>
+</html>
